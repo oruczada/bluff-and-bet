@@ -33,6 +33,12 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Build Debug APK for Direct Phone Testing
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
       - name: Build Signed or Unsigned Release AAB
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -41,7 +47,6 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           cd android
-          chmod +x gradlew
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
             ./gradlew bundleRelease \
@@ -52,6 +57,12 @@ jobs:
           else
             ./gradlew bundleRelease
           fi
+
+      - name: Upload Test APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bluff-and-bet-test-apk
+          path: android/app/build/outputs/apk/debug/*.apk
 
       - name: Upload Play Store AAB Artifact
         uses: actions/upload-artifact@v4
