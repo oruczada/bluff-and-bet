@@ -23,8 +23,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies & add Android platform
+      - name: Prepare www folder & add Android platform
         run: |
+          mkdir -p www
+          cp index.html style.css game.js firebase-config.js privacy-policy.html www/
           npm install
           if [ ! -d "android" ]; then
             npx cap add android
