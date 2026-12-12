@@ -1,0 +1,16 @@
+{
+  "appId": "com.bluffandbet.game",
+  "appName": "Bluff & Bet",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0b0e17",
+      "overlaysWebView": false
+    }
+  }
+}
