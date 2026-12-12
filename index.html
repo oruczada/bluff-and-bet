@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e17" />
+  <title>Bluff &amp; Bet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">🎲 BLUFF <span>&amp;</span> BET</div>
+      <div class="topbar-actions">
+        <span id="net-badge" class="badge offline">BOTS READY</span>
+        <button id="rules-btn" class="icon-btn" aria-label="Rules">?</button>
+        <button id="mute-btn" class="icon-btn" aria-label="Sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- LOBBY SCREEN -->
+    <main id="lobby-screen" class="screen active">
+      <div class="hero-card">
+        <div class="avatar-picker">
+          <button id="prev-avatar" class="mini-btn">◀</button>
+          <div id="player-avatar" class="big-avatar">🦊</div>
+          <button id="next-avatar" class="mini-btn">▶</button>
+        </div>
+        <input id="player-name" type="text" maxlength="14" placeholder="Your Nickname" />
+        <p class="subtitle">2–4 Players • 1s Are Wild • Call the Liar</p>
+      </div>
+
+      <div class="lobby-actions">
+        <button id="quick-play-btn" class="btn primary pulse">⚡ QUICK PLAY</button>
+        <button id="create-room-btn" class="btn secondary">🔑 CREATE PRIVATE ROOM</button>
+        <div class="join-row">
+          <input id="room-code-input" type="text" maxlength="4" placeholder="CODE" autocapitalize="characters" />
+          <button id="join-room-btn" class="btn accent">JOIN</button>
+        </div>
+      </div>
+
+      <div id="lobby-status" class="status-banner hidden"></div>
+    </main>
+
+    <!-- GAME TABLE SCREEN -->
+    <main id="game-screen" class="screen">
+      <div class="room-bar">
+        <span id="room-tag">ROOM: ----</span>
+        <span id="round-tag">ROUND 1</span>
+        <button id="leave-btn" class="leave-btn">EXIT</button>
+      </div>
+
+      <!-- Opponents Area -->
+      <section id="opponents-grid" class="opponents-grid"></section>
+
+      <!-- Center Table / Bid Stage -->
+      <section class="table-center">
+        <div id="timer-bar-wrap" class="timer-wrap">
+          <div id="timer-bar" class="timer-bar"></div>
+        </div>
+
+        <div id="current-bid-card" class="bid-stage">
+          <div class="bid-label">CURRENT CLAIM</div>
+          <div id="current-bid-display" class="bid-value">Opening Bid...</div>
+          <div id="bidder-name-display" class="bid-owner">Waiting for first move</div>
+        </div>
+
+        <div id="reveal-banner" class="reveal-banner hidden"></div>
+      </section>
+
+      <!-- Quick Emote Bar -->
+      <section class="emote-bar">
+        <button class="emote-btn" data-emote="😅">😅</button>
+        <button class="emote-btn" data-emote="😈">😈</button>
+        <button class="emote-btn" data-emote="🧢">🧢</button>
+        <button class="emote-btn" data-emote="⏳">⏳</button>
+      </section>
+
+      <!-- Local Player Cup & Controls -->
+      <section class="player-dock">
+        <div class="my-header">
+          <span id="my-label">You</span>
+          <span id="my-emote-pop" class="my-emote-pop"></span>
+          <button id="peek-btn" class="peek-btn">👁 HIDE</button>
+        </div>
+
+        <div id="my-dice-row" class="my-dice-row"></div>
+
+        <div id="controls-panel" class="controls-panel">
+          <div class="qty-control">
+            <button id="qty-down" class="step-btn">−</button>
+            <div class="qty-box">
+              <span class="ctrl-lbl">QTY</span>
+              <strong id="sel-qty">1</strong>
+            </div>
+            <button id="qty-up" class="step-btn">+</button>
+          </div>
+
+          <div class="face-control" id="face-buttons">
+            <button class="face-btn" data-face="1">⚀</button>
+            <button class="face-btn active" data-face="2">⚁</button>
+            <button class="face-btn" data-face="3">⚂</button>
+            <button class="face-btn" data-face="4">⚃</button>
+            <button class="face-btn" data-face="5">⚄</button>
+            <button class="face-btn" data-face="6">⚅</button>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="bid-btn" class="btn primary">RAISE BID</button>
+          <button id="liar-btn" class="btn danger" disabled>🚨 LIAR!</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- GAME OVER MODAL -->
+    <div id="gameover-modal" class="modal hidden">
+      <div class="modal-card">
+        <div id="winner-emoji" class="winner-emoji">🏆</div>
+        <h2 id="winner-title">VICTORY!</h2>
+        <p id="winner-sub">Last player standing at the table.</p>
+        <button id="play-again-btn" class="btn primary">PLAY AGAIN</button>
+        <button id="back-lobby-btn" class="btn secondary">LOBBY</button>
+      </div>
+    </div>
+
+    <!-- RULES MODAL -->
+    <div id="rules-modal" class="modal hidden">
+      <div class="modal-card left">
+        <h3>🎲 How to Play</h3>
+        <ul>
+          <li>Everyone starts with <strong>4 hidden dice</strong>.</li>
+          <li><strong>⚀ (1s) are WILD</strong> and count toward any face value.</li>
+          <li>On your turn, either <strong>RAISE</strong> (higher quantity of any face, or same quantity of a higher face) or hit <strong>LIAR!</strong></li>
+          <li>If <strong>LIAR!</strong> is called, all cups lift. If total matching dice &lt; bid, the bidder loses 1 die; otherwise the caller loses 1 die.</li>
+          <li>Last player with dice wins!</li>
+        </ul>
+        <button id="close-rules-btn" class="btn primary">GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
